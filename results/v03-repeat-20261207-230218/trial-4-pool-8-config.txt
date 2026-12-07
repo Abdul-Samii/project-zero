@@ -1,0 +1,2 @@
+api-1  | 2026/12/07 22:06:12 Database pool: MaxConns=8
+api-1  | 2026/12/07 22:06:12 PROJECT ZERO baseline listening on :8080

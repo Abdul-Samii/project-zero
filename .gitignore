@@ -1,3 +1,28 @@
+
+# macOS
 .DS_Store
+
+# Python
 __pycache__/
 *.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated archives
+*.zip
+
+# Raw profiling artifacts
+*.pprof
+
+# IDE
+.vscode/
+.idea/
+
+# Local binaries
+/zero
+/project-zero

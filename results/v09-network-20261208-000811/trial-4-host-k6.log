@@ -1,0 +1,161 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m0s max duration (incl. graceful stop):
+              * baseline: 10000.00 iterations/s for 30s (maxVUs: 300-1000, gracefulStop: 30s)
+
+time="2026-12-08T00:12:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:50867->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:12:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:50871->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:12:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:50865->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:12:43+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:50870->127.0.0.1:8080: read: connection reset by peer"
+
+running (0m01.0s), 0653/0654 VUs, 7222 complete and 0 interrupted iterations
+baseline   [   3% ] 0653/0654 VUs  01.0s/30s  10000.00 iters/s
+
+running (0m02.0s), 0468/0664 VUs, 17369 complete and 0 interrupted iterations
+baseline   [   7% ] 0468/0664 VUs  02.0s/30s  10000.00 iters/s
+
+running (0m03.0s), 0445/0825 VUs, 26889 complete and 0 interrupted iterations
+baseline   [  10% ] 0445/0825 VUs  03.0s/30s  10000.00 iters/s
+
+running (0m04.0s), 0562/0846 VUs, 36705 complete and 0 interrupted iterations
+baseline   [  13% ] 0562/0846 VUs  04.0s/30s  10000.00 iters/s
+time="2026-12-08T00:12:47+01:00" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=baseline
+
+running (0m05.0s), 0293/1000 VUs, 45866 complete and 0 interrupted iterations
+baseline   [  17% ] 0293/1000 VUs  05.0s/30s  10000.00 iters/s
+
+running (0m06.0s), 0070/1000 VUs, 56088 complete and 0 interrupted iterations
+baseline   [  20% ] 0071/1000 VUs  06.0s/30s  10000.00 iters/s
+
+running (0m07.0s), 0452/1000 VUs, 65707 complete and 0 interrupted iterations
+baseline   [  23% ] 0452/1000 VUs  07.0s/30s  10000.00 iters/s
+
+running (0m08.0s), 0758/1000 VUs, 75401 complete and 0 interrupted iterations
+baseline   [  27% ] 0758/1000 VUs  08.0s/30s  10000.00 iters/s
+
+running (0m09.0s), 0783/1000 VUs, 84936 complete and 0 interrupted iterations
+baseline   [  30% ] 0783/1000 VUs  09.0s/30s  10000.00 iters/s
+
+running (0m10.0s), 0921/1000 VUs, 93399 complete and 0 interrupted iterations
+baseline   [  33% ] 0921/1000 VUs  10.0s/30s  10000.00 iters/s
+
+running (0m11.0s), 0831/1000 VUs, 102923 complete and 0 interrupted iterations
+baseline   [  37% ] 0831/1000 VUs  11.0s/30s  10000.00 iters/s
+
+running (0m12.0s), 0706/1000 VUs, 111713 complete and 0 interrupted iterations
+baseline   [  40% ] 0706/1000 VUs  12.0s/30s  10000.00 iters/s
+
+running (0m13.0s), 0459/1000 VUs, 121134 complete and 0 interrupted iterations
+baseline   [  43% ] 0459/1000 VUs  13.0s/30s  10000.00 iters/s
+
+running (0m14.0s), 0499/1000 VUs, 130458 complete and 0 interrupted iterations
+baseline   [  47% ] 0499/1000 VUs  14.0s/30s  10000.00 iters/s
+
+running (0m15.0s), 0660/1000 VUs, 139790 complete and 0 interrupted iterations
+baseline   [  50% ] 0660/1000 VUs  15.0s/30s  10000.00 iters/s
+
+running (0m16.0s), 0886/1000 VUs, 149053 complete and 0 interrupted iterations
+baseline   [  53% ] 0886/1000 VUs  16.0s/30s  10000.00 iters/s
+
+running (0m17.0s), 0926/1000 VUs, 157914 complete and 0 interrupted iterations
+baseline   [  57% ] 0925/1000 VUs  17.0s/30s  10000.00 iters/s
+
+running (0m18.0s), 0852/1000 VUs, 167120 complete and 0 interrupted iterations
+baseline   [  60% ] 0852/1000 VUs  18.0s/30s  10000.00 iters/s
+
+running (0m19.0s), 0890/1000 VUs, 176621 complete and 0 interrupted iterations
+baseline   [  63% ] 0890/1000 VUs  19.0s/30s  10000.00 iters/s
+
+running (0m20.0s), 0843/1000 VUs, 186158 complete and 0 interrupted iterations
+baseline   [  67% ] 0842/1000 VUs  20.0s/30s  10000.00 iters/s
+
+running (0m21.0s), 0926/1000 VUs, 194949 complete and 0 interrupted iterations
+baseline   [  70% ] 0926/1000 VUs  21.0s/30s  10000.00 iters/s
+
+running (0m22.0s), 0892/1000 VUs, 204877 complete and 0 interrupted iterations
+baseline   [  73% ] 0892/1000 VUs  22.0s/30s  10000.00 iters/s
+
+running (0m23.0s), 0968/1000 VUs, 214154 complete and 0 interrupted iterations
+baseline   [  77% ] 0967/1000 VUs  23.0s/30s  10000.00 iters/s
+
+running (0m24.0s), 0334/1000 VUs, 224357 complete and 0 interrupted iterations
+baseline   [  80% ] 0334/1000 VUs  24.0s/30s  10000.00 iters/s
+
+running (0m25.0s), 0771/1000 VUs, 233725 complete and 0 interrupted iterations
+baseline   [  83% ] 0771/1000 VUs  25.0s/30s  10000.00 iters/s
+
+running (0m26.0s), 0919/1000 VUs, 242684 complete and 0 interrupted iterations
+baseline   [  87% ] 0919/1000 VUs  26.0s/30s  10000.00 iters/s
+
+running (0m27.0s), 0761/1000 VUs, 252233 complete and 0 interrupted iterations
+baseline   [  90% ] 0761/1000 VUs  27.0s/30s  10000.00 iters/s
+
+running (0m28.0s), 0949/1000 VUs, 261411 complete and 0 interrupted iterations
+baseline   [  93% ] 0949/1000 VUs  28.0s/30s  10000.00 iters/s
+
+running (0m29.0s), 0851/1000 VUs, 270848 complete and 0 interrupted iterations
+baseline   [  97% ] 0851/1000 VUs  29.0s/30s  10000.00 iters/s
+
+running (0m30.0s), 0920/1000 VUs, 279301 complete and 0 interrupted iterations
+baseline   [ 100% ] 0919/1000 VUs  30.0s/30s  10000.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.99%
+
+    dropped_iterations
+    ✗ 'count==0' count=19506
+
+    http_req_duration
+    ✓ 'p(95)<200' p(95)=134.74ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 560988 18679.254556/s
+    checks_succeeded...: 99.99% 560980 out of 560988
+    checks_failed......: 0.00%  8 out of 560988
+
+    ✗ status is 200
+      ↳  99% — ✓ 280490 / ✗ 4
+    ✗ response is valid
+      ↳  99% — ✓ 280490 / ✗ 4
+
+    HTTP
+    http_req_duration..............: avg=67.44ms min=669µs    med=67.03ms max=337.87ms p(90)=122.15ms p(95)=134.74ms p(99)=175.15ms
+      { expected_response:true }...: avg=67.44ms min=669µs    med=67.04ms max=337.87ms p(90)=122.15ms p(95)=134.74ms p(99)=175.15ms
+    http_req_failed................: 0.00%  4 out of 280494
+    http_reqs......................: 280494 9339.627278/s
+
+    EXECUTION
+    dropped_iterations.............: 19506  649.492573/s
+    iteration_duration.............: avg=67.56ms min=775.98µs med=67.14ms max=337.95ms p(90)=122.26ms p(95)=134.86ms p(99)=175.28ms
+    iterations.....................: 280494 9339.627278/s
+    vus............................: 921    min=70          max=970 
+    vus_max........................: 1000   min=654         max=1000
+
+    NETWORK
+    data_received..................: 43 MB  1.4 MB/s
+    data_sent......................: 22 MB  719 kB/s
+
+
+
+
+running (0m30.0s), 0000/1000 VUs, 280494 complete and 0 interrupted iterations
+baseline ✓ [ 100% ] 0000/1000 VUs  30s  10000.00 iters/s
+time="2026-12-08T00:13:14+01:00" level=error msg="thresholds on metrics 'dropped_iterations' have been crossed"

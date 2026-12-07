@@ -1,0 +1,18 @@
+=== api ===
+usage_usec 265118879
+user_usec 132724918
+system_usec 132393960
+nr_periods 7359
+nr_throttled 1529
+throttled_usec 35489765
+nr_bursts 0
+burst_usec 0
+=== db ===
+usage_usec 40851370
+user_usec 18627476
+system_usec 22223894
+nr_periods 8092
+nr_throttled 113
+throttled_usec 5138648
+nr_bursts 0
+burst_usec 0

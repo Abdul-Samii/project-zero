@@ -1,0 +1,234 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m0s max duration (incl. graceful stop):
+              * baseline: 10000.00 iterations/s for 30s (maxVUs: 300-1000, gracefulStop: 30s)
+
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59443->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59441->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59440->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": write tcp 127.0.0.1:59474->127.0.0.1:8080: write: broken pipe"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59438->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59445->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59477->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59473->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": write tcp 127.0.0.1:59464->127.0.0.1:8080: write: broken pipe"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59439->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59462->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59466->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59461->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59460->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59463->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59459->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59454->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59455->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59452->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59451->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59450->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59476->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59446->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59475->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59449->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59448->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59447->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59487->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59542->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59543->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59544->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59545->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59546->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59547->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59548->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59549->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59551->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59550->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59552->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59556->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59553->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59558->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59557->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59561->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59562->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59560->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59563->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59564->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59571->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59569->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59570->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59574->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59576->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59581->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59578->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59579->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59575->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59580->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59582->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59588->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59587->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59590->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59591->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59597->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59595->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59594->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59609->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59608->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59600->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59619->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59616->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59613->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59618->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59623->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59625->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59629->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-07T23:44:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:59638->127.0.0.1:8080: read: connection reset by peer"
+
+running (0m01.0s), 0673/0692 VUs, 7573 complete and 0 interrupted iterations
+baseline   [   3% ] 0673/0692 VUs  01.0s/30s  10000.00 iters/s
+time="2026-12-07T23:44:25+01:00" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=baseline
+
+running (0m02.0s), 0529/1000 VUs, 15873 complete and 0 interrupted iterations
+baseline   [   7% ] 0529/1000 VUs  02.0s/30s  10000.00 iters/s
+
+running (0m03.0s), 0923/1000 VUs, 23524 complete and 0 interrupted iterations
+baseline   [  10% ] 0923/1000 VUs  03.0s/30s  10000.00 iters/s
+
+running (0m04.0s), 0641/1000 VUs, 32429 complete and 0 interrupted iterations
+baseline   [  13% ] 0641/1000 VUs  04.0s/30s  10000.00 iters/s
+
+running (0m05.0s), 0590/1000 VUs, 41161 complete and 0 interrupted iterations
+baseline   [  17% ] 0590/1000 VUs  05.0s/30s  10000.00 iters/s
+
+running (0m06.0s), 0849/1000 VUs, 48901 complete and 0 interrupted iterations
+baseline   [  20% ] 0849/1000 VUs  06.0s/30s  10000.00 iters/s
+
+running (0m07.0s), 0952/1000 VUs, 57250 complete and 0 interrupted iterations
+baseline   [  23% ] 0952/1000 VUs  07.0s/30s  10000.00 iters/s
+
+running (0m08.0s), 0881/1000 VUs, 65496 complete and 0 interrupted iterations
+baseline   [  27% ] 0881/1000 VUs  08.0s/30s  10000.00 iters/s
+
+running (0m09.0s), 0548/1000 VUs, 73190 complete and 0 interrupted iterations
+baseline   [  30% ] 0548/1000 VUs  09.0s/30s  10000.00 iters/s
+
+running (0m10.0s), 1000/1000 VUs, 78188 complete and 0 interrupted iterations
+baseline   [  33% ] 1000/1000 VUs  10.0s/30s  10000.00 iters/s
+
+running (0m11.0s), 0881/1000 VUs, 82833 complete and 0 interrupted iterations
+baseline   [  37% ] 0881/1000 VUs  11.0s/30s  10000.00 iters/s
+
+running (0m12.0s), 1000/1000 VUs, 89371 complete and 0 interrupted iterations
+baseline   [  40% ] 1000/1000 VUs  12.0s/30s  10000.00 iters/s
+
+running (0m13.0s), 1000/1000 VUs, 97038 complete and 0 interrupted iterations
+baseline   [  43% ] 1000/1000 VUs  13.0s/30s  10000.00 iters/s
+
+running (0m14.0s), 1000/1000 VUs, 103555 complete and 0 interrupted iterations
+baseline   [  47% ] 1000/1000 VUs  14.0s/30s  10000.00 iters/s
+
+running (0m15.0s), 0998/1000 VUs, 109865 complete and 0 interrupted iterations
+baseline   [  50% ] 0998/1000 VUs  15.0s/30s  10000.00 iters/s
+
+running (0m16.0s), 0996/1000 VUs, 116659 complete and 0 interrupted iterations
+baseline   [  53% ] 0996/1000 VUs  16.0s/30s  10000.00 iters/s
+
+running (0m17.0s), 0995/1000 VUs, 123607 complete and 0 interrupted iterations
+baseline   [  57% ] 0995/1000 VUs  17.0s/30s  10000.00 iters/s
+
+running (0m18.0s), 1000/1000 VUs, 130601 complete and 0 interrupted iterations
+baseline   [  60% ] 1000/1000 VUs  18.0s/30s  10000.00 iters/s
+
+running (0m19.0s), 0970/1000 VUs, 137368 complete and 0 interrupted iterations
+baseline   [  63% ] 0970/1000 VUs  19.0s/30s  10000.00 iters/s
+
+running (0m20.0s), 0527/1000 VUs, 145244 complete and 0 interrupted iterations
+baseline   [  67% ] 0527/1000 VUs  20.0s/30s  10000.00 iters/s
+
+running (0m21.0s), 0830/1000 VUs, 151958 complete and 0 interrupted iterations
+baseline   [  70% ] 0830/1000 VUs  21.0s/30s  10000.00 iters/s
+
+running (0m22.0s), 0708/1000 VUs, 158829 complete and 0 interrupted iterations
+baseline   [  73% ] 0708/1000 VUs  22.0s/30s  10000.00 iters/s
+
+running (0m23.0s), 0768/1000 VUs, 165907 complete and 0 interrupted iterations
+baseline   [  77% ] 0768/1000 VUs  23.0s/30s  10000.00 iters/s
+
+running (0m24.0s), 0647/1000 VUs, 172870 complete and 0 interrupted iterations
+baseline   [  80% ] 0647/1000 VUs  24.0s/30s  10000.00 iters/s
+
+running (0m25.0s), 1000/1000 VUs, 179404 complete and 0 interrupted iterations
+baseline   [  83% ] 1000/1000 VUs  25.0s/30s  10000.00 iters/s
+
+running (0m26.0s), 1000/1000 VUs, 186097 complete and 0 interrupted iterations
+baseline   [  87% ] 1000/1000 VUs  26.0s/30s  10000.00 iters/s
+
+running (0m27.0s), 1000/1000 VUs, 192944 complete and 0 interrupted iterations
+baseline   [  90% ] 1000/1000 VUs  27.0s/30s  10000.00 iters/s
+
+running (0m28.0s), 0847/1000 VUs, 200315 complete and 0 interrupted iterations
+baseline   [  93% ] 0847/1000 VUs  28.0s/30s  10000.00 iters/s
+
+running (0m29.0s), 1000/1000 VUs, 207050 complete and 0 interrupted iterations
+baseline   [  97% ] 1000/1000 VUs  29.0s/30s  10000.00 iters/s
+
+running (0m30.0s), 1000/1000 VUs, 213803 complete and 0 interrupted iterations
+baseline   [ 100% ] 1000/1000 VUs  30.0s/30s  10000.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.96%
+
+    dropped_iterations
+    ✗ 'count==0' count=85198
+
+    http_req_duration
+    ✗ 'p(95)<200' p(95)=204.04ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.03%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 429606 14287.542013/s
+    checks_succeeded...: 99.96% 429452 out of 429606
+    checks_failed......: 0.03%  154 out of 429606
+
+    ✗ status is 200
+      ↳  99% — ✓ 214726 / ✗ 77
+    ✗ response is valid
+      ↳  99% — ✓ 214726 / ✗ 77
+
+    HTTP
+    http_req_duration..............: avg=123.75ms min=758µs    med=123.93ms max=604.43ms p(90)=189.6ms  p(95)=204.04ms p(99)=265.18ms
+      { expected_response:true }...: avg=123.79ms min=758µs    med=123.96ms max=604.43ms p(90)=189.61ms p(95)=204.05ms p(99)=265.21ms
+    http_req_failed................: 0.03%  77 out of 214803
+    http_reqs......................: 214803 7143.771006/s
+
+    EXECUTION
+    dropped_iterations.............: 85198  2833.456712/s
+    iteration_duration.............: avg=123.88ms min=840.67µs med=124.04ms max=604.58ms p(90)=189.71ms p(95)=204.16ms p(99)=265.33ms
+    iterations.....................: 214803 7143.771006/s
+    vus............................: 1000   min=527          max=1000
+    vus_max........................: 1000   min=692          max=1000
+
+    NETWORK
+    data_received..................: 33 MB  1.1 MB/s
+    data_sent......................: 17 MB  550 kB/s
+
+
+
+
+running (0m30.1s), 0000/1000 VUs, 214803 complete and 0 interrupted iterations
+baseline ✓ [ 100% ] 0000/1000 VUs  30s  10000.00 iters/s
+time="2026-12-07T23:44:54+01:00" level=error msg="thresholds on metrics 'dropped_iterations, http_req_duration' have been crossed"

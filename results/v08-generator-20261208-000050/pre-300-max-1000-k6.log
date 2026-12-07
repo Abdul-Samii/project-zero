@@ -1,0 +1,187 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 1m0s max duration (incl. graceful stop):
+              * baseline: 10000.00 iterations/s for 30s (maxVUs: 300-1000, gracefulStop: 30s)
+
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51007->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51008->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51009->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51011->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51010->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51013->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51012->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51015->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51014->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51017->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51016->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51018->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51020->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51021->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51019->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51022->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51023->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51024->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51025->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51049->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51050->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51053->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51051->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51054->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51052->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51055->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51057->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51058->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51056->127.0.0.1:8080: read: connection reset by peer"
+time="2026-12-08T00:01:23+01:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:8080/tickets\": read tcp 127.0.0.1:51066->127.0.0.1:8080: read: connection reset by peer"
+
+running (0m01.0s), 0025/0354 VUs, 9491 complete and 0 interrupted iterations
+baseline   [   3% ] 0025/0354 VUs  01.0s/30s  10000.00 iters/s
+
+running (0m02.0s), 0052/0390 VUs, 19351 complete and 0 interrupted iterations
+baseline   [   7% ] 0052/0390 VUs  02.0s/30s  10000.00 iters/s
+
+running (0m03.0s), 0025/0402 VUs, 29280 complete and 0 interrupted iterations
+baseline   [  10% ] 0025/0402 VUs  03.0s/30s  10000.00 iters/s
+
+running (0m04.0s), 0292/0402 VUs, 39025 complete and 0 interrupted iterations
+baseline   [  13% ] 0292/0402 VUs  04.0s/30s  10000.00 iters/s
+
+running (0m05.0s), 0017/0517 VUs, 48904 complete and 0 interrupted iterations
+baseline   [  17% ] 0017/0517 VUs  05.0s/30s  10000.00 iters/s
+
+running (0m06.0s), 0132/0577 VUs, 58495 complete and 0 interrupted iterations
+baseline   [  20% ] 0132/0577 VUs  06.0s/30s  10000.00 iters/s
+
+running (0m07.0s), 0018/0577 VUs, 68598 complete and 0 interrupted iterations
+baseline   [  23% ] 0018/0577 VUs  07.0s/30s  10000.00 iters/s
+
+running (0m08.0s), 0153/0577 VUs, 78464 complete and 0 interrupted iterations
+baseline   [  27% ] 0153/0577 VUs  08.0s/30s  10000.00 iters/s
+
+running (0m09.0s), 0354/0647 VUs, 88014 complete and 0 interrupted iterations
+baseline   [  30% ] 0354/0647 VUs  09.0s/30s  10000.00 iters/s
+
+running (0m10.0s), 0835/0835 VUs, 96680 complete and 0 interrupted iterations
+baseline   [  33% ] 0835/0835 VUs  10.0s/30s  10000.00 iters/s
+time="2026-12-08T00:01:33+01:00" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=baseline
+
+running (0m11.0s), 1000/1000 VUs, 105575 complete and 0 interrupted iterations
+baseline   [  37% ] 1000/1000 VUs  11.0s/30s  10000.00 iters/s
+
+running (0m12.0s), 0709/1000 VUs, 115136 complete and 0 interrupted iterations
+baseline   [  40% ] 0709/1000 VUs  12.0s/30s  10000.00 iters/s
+
+running (0m13.0s), 0423/1000 VUs, 125261 complete and 0 interrupted iterations
+baseline   [  43% ] 0423/1000 VUs  13.0s/30s  10000.00 iters/s
+
+running (0m14.0s), 0350/1000 VUs, 135070 complete and 0 interrupted iterations
+baseline   [  47% ] 0350/1000 VUs  14.0s/30s  10000.00 iters/s
+
+running (0m15.0s), 0657/1000 VUs, 144684 complete and 0 interrupted iterations
+baseline   [  50% ] 0657/1000 VUs  15.0s/30s  10000.00 iters/s
+
+running (0m16.0s), 0520/1000 VUs, 154092 complete and 0 interrupted iterations
+baseline   [  53% ] 0520/1000 VUs  16.0s/30s  10000.00 iters/s
+
+running (0m17.0s), 0559/1000 VUs, 163287 complete and 0 interrupted iterations
+baseline   [  57% ] 0559/1000 VUs  17.0s/30s  10000.00 iters/s
+
+running (0m18.0s), 0451/1000 VUs, 173011 complete and 0 interrupted iterations
+baseline   [  60% ] 0449/1000 VUs  18.0s/30s  10000.00 iters/s
+
+running (0m19.0s), 0520/1000 VUs, 182460 complete and 0 interrupted iterations
+baseline   [  63% ] 0520/1000 VUs  19.0s/30s  10000.00 iters/s
+
+running (0m20.0s), 0564/1000 VUs, 191829 complete and 0 interrupted iterations
+baseline   [  67% ] 0564/1000 VUs  20.0s/30s  10000.00 iters/s
+
+running (0m21.0s), 0492/1000 VUs, 201489 complete and 0 interrupted iterations
+baseline   [  70% ] 0492/1000 VUs  21.0s/30s  10000.00 iters/s
+
+running (0m22.0s), 0734/1000 VUs, 211213 complete and 0 interrupted iterations
+baseline   [  73% ] 0734/1000 VUs  22.0s/30s  10000.00 iters/s
+
+running (0m23.0s), 0928/1000 VUs, 220106 complete and 0 interrupted iterations
+baseline   [  77% ] 0928/1000 VUs  23.0s/30s  10000.00 iters/s
+
+running (0m24.0s), 0511/1000 VUs, 230475 complete and 0 interrupted iterations
+baseline   [  80% ] 0511/1000 VUs  24.0s/30s  10000.00 iters/s
+
+running (0m25.0s), 0896/1000 VUs, 239058 complete and 0 interrupted iterations
+baseline   [  83% ] 0896/1000 VUs  25.0s/30s  10000.00 iters/s
+
+running (0m26.0s), 0593/1000 VUs, 248724 complete and 0 interrupted iterations
+baseline   [  87% ] 0593/1000 VUs  26.0s/30s  10000.00 iters/s
+
+running (0m27.0s), 0815/1000 VUs, 258336 complete and 0 interrupted iterations
+baseline   [  90% ] 0816/1000 VUs  27.0s/30s  10000.00 iters/s
+
+running (0m28.0s), 0617/1000 VUs, 267775 complete and 0 interrupted iterations
+baseline   [  93% ] 0617/1000 VUs  28.0s/30s  10000.00 iters/s
+
+running (0m29.0s), 0465/1000 VUs, 277177 complete and 0 interrupted iterations
+baseline   [  97% ] 0465/1000 VUs  29.0s/30s  10000.00 iters/s
+
+running (0m30.0s), 0749/1000 VUs, 286617 complete and 0 interrupted iterations
+baseline   [ 100% ] 0749/1000 VUs  30.0s/30s  10000.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.98%
+
+    dropped_iterations
+    ✗ 'count==0' count=12399
+
+    http_req_duration
+    ✓ 'p(95)<200' p(95)=126.46ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.01%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 575204 19087.129219/s
+    checks_succeeded...: 99.98% 575144 out of 575204
+    checks_failed......: 0.01%  60 out of 575204
+
+    ✗ status is 200
+      ↳  99% — ✓ 287572 / ✗ 30
+    ✗ response is valid
+      ↳  99% — ✓ 287572 / ✗ 30
+
+    HTTP
+    http_req_duration..............: avg=53.95ms min=602µs    med=50.52ms max=277.76ms p(90)=111.98ms p(95)=126.46ms p(99)=151.71ms
+      { expected_response:true }...: avg=53.96ms min=602µs    med=50.52ms max=277.76ms p(90)=111.98ms p(95)=126.46ms p(99)=151.71ms
+    http_req_failed................: 0.01%  30 out of 287602
+    http_reqs......................: 287602 9543.564609/s
+
+    EXECUTION
+    dropped_iterations.............: 12399  411.438925/s
+    iteration_duration.............: avg=54.08ms min=664.25µs med=50.68ms max=277.92ms p(90)=112.14ms p(95)=126.58ms p(99)=151.82ms
+    iterations.....................: 287602 9543.564609/s
+    vus............................: 751    min=19           max=1000
+    vus_max........................: 1000   min=354          max=1000
+
+    NETWORK
+    data_received..................: 44 MB  1.5 MB/s
+    data_sent......................: 22 MB  735 kB/s
+
+
+
+
+running (0m30.1s), 0000/1000 VUs, 287602 complete and 0 interrupted iterations
+baseline ✓ [ 100% ] 0000/1000 VUs  30s  10000.00 iters/s
+time="2026-12-08T00:01:53+01:00" level=error msg="thresholds on metrics 'dropped_iterations' have been crossed"

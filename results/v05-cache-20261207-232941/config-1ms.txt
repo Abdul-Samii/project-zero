@@ -1,0 +1,3 @@
+api-1  | 2026/12/07 22:31:47 Database pool: MaxConns=4
+api-1  | 2026/12/07 22:31:47 Ticket cache TTL: 1ms
+api-1  | 2026/12/07 22:31:47 PROJECT ZERO listening on :8080

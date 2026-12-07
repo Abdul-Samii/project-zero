@@ -1,0 +1,139 @@
+File: zero
+Type: cpu
+Time: 2026-12-07 23:17:44 CET
+Duration: 25.13s, Total samples = 13.71s (54.55%)
+Showing nodes accounting for 10.94s, 79.80% of 13.71s total
+Dropped 361 nodes (cum <= 0.07s)
+      flat  flat%   sum%        cum   cum%
+     9.01s 65.72% 65.72%      9.01s 65.72%  internal/runtime/syscall.Syscall6
+     0.12s  0.88% 66.59%      0.14s  1.02%  runtime.casgstatus
+     0.12s  0.88% 67.47%      0.55s  4.01%  runtime.mallocgc
+     0.11s   0.8% 68.27%      0.11s   0.8%  runtime.nextFreeFast (inline)
+     0.09s  0.66% 68.93%      0.10s  0.73%  runtime.mapaccess1_faststr
+     0.08s  0.58% 69.51%      0.08s  0.58%  runtime.memclrNoHeapPointers
+     0.07s  0.51% 70.02%      0.07s  0.51%  runtime.lock2
+     0.06s  0.44% 70.46%     12.53s 91.39%  net/http.(*conn).serve
+     0.05s  0.36% 70.82%      5.53s 40.34%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.05s  0.36% 71.19%      0.43s  3.14%  runtime.newobject (partial-inline)
+     0.05s  0.36% 71.55%      0.15s  1.09%  runtime.selectgo
+     0.04s  0.29% 71.85%      0.11s   0.8%  internal/poll.runtime_pollSetDeadline
+     0.04s  0.29% 72.14%      0.42s  3.06%  runtime.findRunnable
+     0.04s  0.29% 72.43%      0.12s  0.88%  runtime.scanobject
+     0.03s  0.22% 72.65%      0.52s  3.79%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.03s  0.22% 72.87%      0.48s  3.50%  io.ReadAtLeast
+     0.03s  0.22% 73.09%      0.93s  6.78%  net/http.(*conn).readRequest
+     0.03s  0.22% 73.30%      0.29s  2.12%  net/http.(*connReader).backgroundRead
+     0.03s  0.22% 73.52%      0.07s  0.51%  net/http.Header.sortedKeyValues
+     0.03s  0.22% 73.74%      0.12s  0.88%  net/http.Header.writeSubset
+     0.03s  0.22% 73.96%      0.07s  0.51%  runtime.exitsyscall
+     0.03s  0.22% 74.18%      0.30s  2.19%  runtime.netpoll
+     0.03s  0.22% 74.40%      0.08s  0.58%  runtime.reentersyscall
+     0.03s  0.22% 74.62%      0.42s  3.06%  runtime.systemstack
+     0.02s  0.15% 74.76%      0.09s  0.66%  context.(*cancelCtx).cancel
+     0.02s  0.15% 74.91%      0.09s  0.66%  context.(*cancelCtx).propagateCancel
+     0.02s  0.15% 75.05%      0.12s  0.88%  github.com/jackc/pgx/v5.(*baseRows).Close
+     0.02s  0.15% 75.20%      0.10s  0.73%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.02s  0.15% 75.35%      0.08s  0.58%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Unwatch
+     0.02s  0.15% 75.49%      0.45s  3.28%  github.com/jackc/pgx/v5/pgconn/internal/bgreader.(*BGReader).Read
+     0.02s  0.15% 75.64%      8.22s 59.96%  net.(*conn).Write
+     0.02s  0.15% 75.78%      3.67s 26.77%  net/http.checkConnErrorWriter.Write
+     0.02s  0.15% 75.93%      0.60s  4.38%  net/http.readRequest
+     0.02s  0.15% 76.08%      6.74s 49.16%  net/http.serverHandler.ServeHTTP
+     0.02s  0.15% 76.22%      0.19s  1.39%  net/textproto.readMIMEHeader
+     0.02s  0.15% 76.37%      0.07s  0.51%  runtime.(*mcentral).cacheSpan
+     0.02s  0.15% 76.51%      0.09s  0.66%  runtime.mapassign_faststr
+     0.02s  0.15% 76.66%      0.07s  0.51%  runtime.netpollblock
+     0.02s  0.15% 76.81%      0.45s  3.28%  runtime.schedule
+     0.02s  0.15% 76.95%      8.78s 64.04%  syscall.RawSyscall6
+     0.02s  0.15% 77.10%      8.13s 59.30%  syscall.Write (inline)
+     0.01s 0.073% 77.17%      0.45s  3.28%  bufio.(*Reader).Peek
+     0.01s 0.073% 77.24%      3.99s 29.10%  bufio.(*Writer).Flush
+     0.01s 0.073% 77.32%      0.10s  0.73%  context.WithCancel
+     0.01s 0.073% 77.39%      0.10s  0.73%  context.WithCancel.func1
+     0.01s 0.073% 77.46%      0.19s  1.39%  encoding/json.(*encodeState).reflectValue
+     0.01s 0.073% 77.53%      0.15s  1.09%  encoding/json.mapEncoder.encode
+     0.01s 0.073% 77.61%      5.54s 40.41%  github.com/jackc/pgx/v5.(*Conn).QueryRow (inline)
+     0.01s 0.073% 77.68%      5.28s 38.51%  github.com/jackc/pgx/v5/pgconn.(*PgConn).execExtendedSuffix
+     0.01s 0.073% 77.75%      0.53s  3.87%  github.com/jackc/pgx/v5/pgconn.(*PgConn).peekMessage
+     0.01s 0.073% 77.83%      0.07s  0.51%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).receiveMessage
+     0.01s 0.073% 77.90%      0.11s   0.8%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Watch.func1
+     0.01s 0.073% 77.97%      4.58s 33.41%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Flush
+     0.01s 0.073% 78.05%      0.17s  1.24%  github.com/jackc/pgx/v5/pgxpool.(*Pool).Acquire
+     0.01s 0.073% 78.12%      0.35s  2.55%  github.com/jackc/pgx/v5/pgxpool.(*poolRow).Scan
+     0.01s 0.073% 78.19%      0.14s  1.02%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).Acquire
+     0.01s 0.073% 78.26%      0.12s  0.88%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).acquire
+     0.01s 0.073% 78.34%      0.08s  0.58%  golang.org/x/sync/semaphore.(*Weighted).Acquire
+     0.01s 0.073% 78.41%         1s  7.29%  internal/poll.(*FD).Read
+     0.01s 0.073% 78.48%      0.15s  1.09%  internal/poll.(*FD).SetReadDeadline (inline)
+     0.01s 0.073% 78.56%      8.20s 59.81%  internal/poll.(*FD).Write
+     0.01s 0.073% 78.63%      0.08s  0.58%  internal/poll.runtime_pollWait
+     0.01s 0.073% 78.70%      0.26s  1.90%  internal/runtime/syscall.EpollWait
+     0.01s 0.073% 78.77%      6.62s 48.29%  main.main.func3
+     0.01s 0.073% 78.85%      1.09s  7.95%  net.(*conn).Read
+     0.01s 0.073% 78.92%      6.72s 49.02%  net/http.(*ServeMux).ServeHTTP
+     0.01s 0.073% 78.99%      0.31s  2.26%  net/http.(*chunkWriter).writeHeader
+     0.01s 0.073% 79.07%      0.08s  0.58%  net/http.(*connReader).startBackgroundRead
+     0.01s 0.073% 79.14%      0.10s  0.73%  net/http.(*response).WriteHeader
+     0.01s 0.073% 79.21%      0.10s  0.73%  runtime.(*mcache).nextFree
+     0.01s 0.073% 79.29%      0.10s  0.73%  runtime.gcDrain
+     0.01s 0.073% 79.36%      0.08s  0.58%  runtime.isSystemGoroutine
+     0.01s 0.073% 79.43%      0.57s  4.16%  runtime.mcall
+     0.01s 0.073% 79.50%      0.10s  0.73%  runtime.newproc
+     0.01s 0.073% 79.58%      0.09s  0.66%  runtime.newproc.func1
+     0.01s 0.073% 79.65%      0.08s  0.58%  runtime.slicebytetostring
+     0.01s 0.073% 79.72%      8.93s 65.13%  syscall.Syscall
+     0.01s 0.073% 79.80%      0.83s  6.05%  syscall.read
+         0     0% 79.80%      0.45s  3.28%  bufio.(*Reader).fill
+         0     0% 79.80%      0.09s  0.66%  context.withCancel (inline)
+         0     0% 79.80%      0.23s  1.68%  encoding/json.(*Encoder).Encode
+         0     0% 79.80%      0.19s  1.39%  encoding/json.(*encodeState).marshal
+         0     0% 79.80%      0.23s  1.68%  github.com/jackc/pgx/v5.(*connRow).Scan
+         0     0% 79.80%      5.36s 39.10%  github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecPrepared
+         0     0% 79.80%      4.69s 34.21%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+         0     0% 79.80%      0.10s  0.73%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).Close
+         0     0% 79.80%      0.56s  4.08%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).readUntilRowDescription
+         0     0% 79.80%      0.48s  3.50%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+         0     0% 79.80%      5.55s 40.48%  github.com/jackc/pgx/v5/pgxpool.(*Conn).QueryRow
+         0     0% 79.80%      0.11s   0.8%  github.com/jackc/pgx/v5/pgxpool.(*Conn).Release
+         0     0% 79.80%      5.74s 41.87%  github.com/jackc/pgx/v5/pgxpool.(*Pool).QueryRow
+         0     0% 79.80%      0.07s  0.51%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).releaseAcquiredResource
+         0     0% 79.80%      0.07s  0.51%  github.com/jackc/puddle/v2.(*Resource[go.shape.*uint8]).Release
+         0     0% 79.80%      0.09s  0.66%  internal/poll.(*pollDesc).wait
+         0     0% 79.80%      0.09s  0.66%  internal/poll.(*pollDesc).waitRead (inline)
+         0     0% 79.80%      8.98s 65.50%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 79.80%      0.14s  1.02%  internal/poll.setDeadlineImpl
+         0     0% 79.80%      0.35s  2.55%  main.respond
+         0     0% 79.80%      0.16s  1.17%  net.(*conn).SetReadDeadline
+         0     0% 79.80%      1.01s  7.37%  net.(*netFD).Read
+         0     0% 79.80%      0.15s  1.09%  net.(*netFD).SetReadDeadline (inline)
+         0     0% 79.80%      8.20s 59.81%  net.(*netFD).Write
+         0     0% 79.80%      0.09s  0.66%  net/http.(*ServeMux).findHandler
+         0     0% 79.80%      0.31s  2.26%  net/http.(*chunkWriter).Write
+         0     0% 79.80%      0.45s  3.28%  net/http.(*connReader).Read
+         0     0% 79.80%      0.10s  0.73%  net/http.(*connReader).abortPendingRead
+         0     0% 79.80%      4.10s 29.91%  net/http.(*response).finishRequest
+         0     0% 79.80%      6.62s 48.29%  net/http.HandlerFunc.ServeHTTP
+         0     0% 79.80%      0.08s  0.58%  net/http.Header.Clone (inline)
+         0     0% 79.80%      0.07s  0.51%  net/http.Header.Del (inline)
+         0     0% 79.80%      0.12s  0.88%  net/http.Header.WriteSubset (inline)
+         0     0% 79.80%      0.07s  0.51%  net/textproto.(*Reader).ReadLine (inline)
+         0     0% 79.80%      0.19s  1.39%  net/textproto.(*Reader).ReadMIMEHeader (inline)
+         0     0% 79.80%      0.07s  0.51%  net/textproto.MIMEHeader.Del (inline)
+         0     0% 79.80%      0.09s  0.66%  net/url.ParseRequestURI
+         0     0% 79.80%      0.09s  0.66%  net/url.parse
+         0     0% 79.80%      0.09s  0.66%  runtime.(*mcache).refill
+         0     0% 79.80%      0.08s  0.58%  runtime.deductAssistCredit
+         0     0% 79.80%      0.09s  0.66%  runtime.entersyscall
+         0     0% 79.80%      0.08s  0.58%  runtime.gcAssistAlloc
+         0     0% 79.80%      0.08s  0.58%  runtime.gcAssistAlloc.func1
+         0     0% 79.80%      0.08s  0.58%  runtime.gcAssistAlloc1
+         0     0% 79.80%      0.10s  0.73%  runtime.gcBgMarkWorker
+         0     0% 79.80%      0.10s  0.73%  runtime.gcBgMarkWorker.func2
+         0     0% 79.80%      0.08s  0.58%  runtime.gcDrainN
+         0     0% 79.80%      0.07s  0.51%  runtime.gdestroy
+         0     0% 79.80%      0.21s  1.53%  runtime.goexit0
+         0     0% 79.80%      0.07s  0.51%  runtime.lock (inline)
+         0     0% 79.80%      0.07s  0.51%  runtime.lockWithRank (inline)
+         0     0% 79.80%      0.35s  2.55%  runtime.park_m
+         0     0% 79.80%      0.83s  6.05%  syscall.Read (inline)
+         0     0% 79.80%      8.11s 59.15%  syscall.write
