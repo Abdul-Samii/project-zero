@@ -1,148 +1,105 @@
-
 # PROJECT ZERO
 
-### Scaling intelligence, not infrastructure.
+**Scaling intelligence, not infrastructure.**
 
-Can a ticket-booking system approach 10,000 requests per second
-with just 1 vCPU, 1 GiB of RAM and no additional cloud spending?
+A resource-constrained systems engineering project investigating how a ticket-booking service behaves under extreme traffic, changing workload pressure and infrastructure failures. The objective is to improve useful throughput and preserve transactional correctness without scaling out or buying additional cloud capacity.
 
-PROJECT ZERO is an experimental systems engineering project
-exploring performance, resource efficiency and intelligent
-resilience under extreme traffic.
+Cloud infrastructure optimization, DevOps and reliability engineering.
 
-## Current Results
+## Results at a glance
 
-| Metric | Result |
-|---|---:|
-| Highest observed throughput | 9,998.78 RPS |
-| Successful reads in one test | 1,199,663 |
-| Continuous benchmark duration | 120 seconds |
-| P95 latency during 120s test | 3.96 ms |
-| HTTP failures during 120s test | 0 |
-| Dropped iterations during 120s test | 337 |
-| CPU budget | 1 vCPU |
-| Memory budget | 1 GiB |
-| Additional cloud spending | €0 |
+| Achievement | Observed result |
+| --- | --- |
+| Combined API/database resource limits | **1 vCPU / 1 GiB RAM** |
+| Additional cloud spending | **€0** (local Docker Desktop experiments) |
+| Read-only throughput (v10) | **9,997.20 RPS** over approximately 120 seconds |
+| Successful reads in that run | **1,199,663**; P95 3.96 ms; 337 dropped iterations |
+| Best mixed-workload throughput (v19, trial 3) | **10,087.09 successful HTTP requests/s**; 898,407 reads + 9,473 bookings |
+| Read completion during booking spike (v18) | **0.71% → 99.30%** after reserving one existing DB connection |
+| Live resource adaptation (v14) | **4 CPU transfers**, then restoration to 80:20 |
+| Duplicate-request test (v21) | 40 requests with one key → **1 booking** |
+| Failure recovery (v22) | **49/49 logical bookings** recovered; no duplicate bookings |
+| Integrated keyed workload (v23) | **17,907 new bookings + 1,793 successful replays** across four reset trials |
 
-## Performance Evolution
-
-| Optimization | Observed RPS |
-|---|---:|
-| Original implementation | 1,336 |
-| SQL optimization | 3,334 |
-| Connection pool tuning | 3,539 |
-| In-memory caching | 7,750 |
-| CPU redistribution | 8,606 |
-| Pre-serialized JSON caching | 9,020 |
-| Load generator investigation | 9,544 |
-| Docker network benchmarking | 9,984 |
-| Final read validation | 9,998 |
-
-## Technology Stack
-
-- Go
-- PostgreSQL
-- Docker and Docker Compose
-- k6
-- pgxpool
-- Go pprof
-- Linux cgroups
+These are results from different experiments, not a single run. The v19 mixed-workload record is from before keyed booking load was introduced. The final v23 experiment passed database reconciliation and all phase-specific read targets, but failed booking throughput, booking latency and zero-drop thresholds. Adaptive CPU management is a prototype, not a demonstrated universal improvement.
 
 ## Architecture
 
-    Incoming Traffic
-           |
-           v
-        Go API
-    0.80 vCPU / 384 MiB
-           |
-    In-Memory JSON Cache
-    TTL + Request Coalescing
-           |
-           v
-       PostgreSQL
-    0.20 vCPU / 640 MiB
+```mermaid
+flowchart TD
+    Client[HTTP clients / k6] --> Read[GET /tickets]
+    Client --> Write[POST /bookings]
+    Read --> Snapshot[Atomic inventory snapshot]
+    Refresh[Background refresh] --> Snapshot
+    Refresh --> RP[Reserved refresh connection: 1]
+    Write --> Idem[Keyed transaction / duplicate protection]
+    Idem --> WP[Booking pool: 3 connections]
+    RP --> DB[(PostgreSQL)]
+    WP --> DB
+    Controller[Host CPU controller] -. live quota updates .-> API[Go API container]
+    Controller -. live quota updates .-> DB
+```
 
-PostgreSQL remains the authoritative source of inventory.
-Bookings use database transactions to prevent overselling.
+PostgreSQL is the authoritative inventory store. Snapshot responses are advisory, with a 25 ms refresh interval and a 250 ms maximum age check before response preparation. The API can return HTTP 503 rather than serve an expired snapshot. Keyed bookings persist their identity in PostgreSQL so a retry can return the original booking.
 
-## Getting Started
+**Application budget:** Go API 384 MiB + PostgreSQL 640 MiB. The integrated benchmark starts with CPU quotas of 0.80 and 0.20 vCPU. The external controller can adjust the split while maintaining a combined quota of at most 1 vCPU. The host, Docker VM, controller and load generator are outside that budget.
 
-Requirements: Docker with Compose v2.
+## Technology stack
 
-    API_CPU=0.80 DB_CPU=0.20 docker compose up -d --build
+Go · PostgreSQL 16 · pgxpool · Docker Compose · Linux cgroups · Python · k6 · Go pprof · Bash · SQL transactions · atomic pointers
 
-Verify the application:
+## Run locally
 
-    curl http://localhost:8080/health
-    curl http://localhost:8080/tickets
+Requirements: Docker Desktop or Docker Engine with Compose v2 and Linux cgroup v2 support, Python 3, Bash, curl and zip. The benchmark scripts use `grafana/k6:2.4.0` in the Compose network.
 
-## Benchmarking
+From the repository root, start the database, apply the idempotency migration, then start the API with the Phase 2 configuration:
 
-Benchmark scripts are available in scripts/.
-k6 workloads are available in load-tests/.
-Experimental evidence is stored in results/.
+```bash
+export API_CPU=0.80 DB_CPU=0.20 DB_MAX_CONNS=4
+export TICKET_SNAPSHOT_INTERVAL=25ms SNAPSHOT_RESERVED_CONN=1
+export READ_MAX_INFLIGHT=0 TICKET_CACHE_TTL=1ms BOOKING_SQL_MODE=transaction
 
-## Project Roadmap
+docker compose up -d --wait db
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U zero -d zero < db/021-idempotency.sql
+docker compose up -d --build api
+```
 
-### Phase 1 - Performance Engineering
+Once the API is ready:
 
-- [x] Resource-constrained architecture
-- [x] Baseline benchmarking
-- [x] SQL optimization
-- [x] Connection pool tuning
-- [x] CPU profiling
-- [x] In-memory caching
-- [x] CPU budget redistribution
-- [x] Pre-serialized response caching
-- [x] Network bottleneck investigation
-- [x] One million successful reads in a single test
-- [x] Near-10,000 RPS validation
+```bash
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/tickets
+curl -i -X POST -H 'Idempotency-Key: demo-001' http://127.0.0.1:8080/bookings
+curl -i -X POST -H 'Idempotency-Key: demo-001' http://127.0.0.1:8080/bookings
+```
 
-### Phase 2 - Intelligent Resilience
+With fresh inventory and an unused key, expect HTTP 201 followed by HTTP 200 with the same booking ID. Use a new key for a new logical operation. This local demo uses fixed credentials and has no authentication; do not expose it publicly.
 
-- [ ] Concurrent read/write workloads
-- [ ] Adaptive CPU allocation
-- [ ] Intelligent admission control
-- [ ] Backpressure and overload protection
-- [ ] Booking idempotency
-- [ ] Automatic overload recovery
-- [ ] Failure injection experiments
+## Reproduce the resilience experiments
 
-### Phase 3 - Visualization
+**Warning:** these scripts delete local experimental booking records, reset inventory and may stop/recreate containers. The chaos test deliberately kills the API and stops PostgreSQL. Run only on a disposable PROJECT ZERO environment, one experiment at a time.
 
-- [ ] Real-time observability dashboard
-- [ ] Interactive traffic simulation
-- [ ] Live resilience demonstration
+```bash
+bash scripts/idempotency-check.sh
+bash scripts/chaos-check.sh
+bash scripts/integrated-benchmark.sh
+```
 
-## Benchmark Transparency
+The integrated benchmark compares fixed and adaptive CPU management under 10,000 scheduled reads/s for 90 seconds, with a 500 logical bookings/s spike for 30 seconds and deliberate duplicate replays. Historical reports and raw evidence are documented in [Phase 2 — Intelligent Resilience](docs/phase-2.md).
 
-All benchmarks were conducted locally using Docker Desktop.
+## Roadmap
 
-The combined API and database resource limits are 1 vCPU
-and 1 GiB RAM. Host OS, Docker VM overhead and load-generator
-resources are excluded from this budget.
+- **Phase 1 — Performance engineering:** completed experimental work; near-10k read RPS, SQL/cache optimization and profiling.
+- **Phase 2 — Intelligent resilience:** completed experimental work; live CPU quota transfers, snapshot isolation, persistent idempotency, chaos recovery and integrated validation. Booking SLOs remain unmet.
+- **Phase 3 — Visualization:** interactive benchmark replay, live telemetry, demo and final publication.
 
-Current throughput results measure cached inventory reads,
-not successful booking transactions.
+## Benchmark transparency
 
-The final 10,000 RPS offered-load experiments did not pass
-the strict zero-dropped-iterations threshold.
+- Useful throughput counts successful reads and new bookings separately from deliberate replays, sold-out responses and load shedding. A 503 is not a successful inventory read.
+- k6 dropped iterations are scheduled operations that were not initiated, not successful requests or server-rejected requests.
+- `http_req_failed` excludes status codes explicitly classified as expected by the workload, including controlled 503s where configured.
+- Historical measurements span changes in application code, workload and load-generator environment; they are not isolated speedup measurements.
+- The service is single-instance and not highly available. Chaos recovery was initiated by the test harness. Idempotency protects successful keyed operations in this demo, not all production failure modes.
+- No additional cloud infrastructure was purchased. This does not imply zero hardware, electricity or operational cost.
 
-Historical throughput measurements include changes to both
-application code and benchmarking conditions. They should
-not be interpreted as isolated application speedups.
-
-The application currently uses demo-only database credentials
-and is not intended for production deployment.
-
-## Engineering Philosophy
-
-Measure before optimizing.
-Eliminate unnecessary computation.
-Protect correctness under pressure.
-Scale intelligence before infrastructure.
-
-## Status
-
-Phase 1 completed. Phase 2 in development.
+See the [technical report and experiment index](docs/phase-2.md) for detailed evidence, limitations and the remaining work.

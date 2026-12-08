@@ -1,0 +1,16 @@
+api-1  | 2026/12/08 15:12:23 Database pool: MaxConns=4
+api-1  | 2026/12/08 15:12:23 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 15:12:23 PROJECT ZERO listening on :8080
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-08 14:44:03.812 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-08 14:44:03.812 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-08 14:44:03.812 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-08 14:44:03.815 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-08 14:44:03.819 UTC [29] LOG:  database system was shut down at 2026-12-08 14:44:03 UTC
+db-1   | 2026-12-08 14:44:03.898 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-08 14:49:03.728 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-08 14:49:07.992 UTC [27] LOG:  checkpoint complete: wrote 46 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.246 s, sync=0.011 s, total=4.265 s; sync files=15, longest=0.007 s, average=0.001 s; distance=514 kB, estimate=514 kB; lsn=0/1A5BA80, redo lsn=0/1A5BA48
+db-1   | 2026-12-08 15:09:04.141 UTC [27] LOG:  checkpoint starting: time
+db-1   | 2026-12-08 15:09:05.984 UTC [27] LOG:  checkpoint complete: wrote 19 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.819 s, sync=0.014 s, total=1.843 s; sync files=11, longest=0.009 s, average=0.002 s; distance=159 kB, estimate=479 kB; lsn=0/1A839B8, redo lsn=0/1A83948

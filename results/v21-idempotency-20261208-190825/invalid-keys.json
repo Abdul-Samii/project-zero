@@ -1,0 +1,18 @@
+[
+  {
+    "key": "bad key",
+    "status": 400,
+    "body": {
+      "error": "invalid idempotency key"
+    },
+    "replayed": null
+  },
+  {
+    "key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": 400,
+    "body": {
+      "error": "invalid idempotency key"
+    },
+    "replayed": null
+  }
+]

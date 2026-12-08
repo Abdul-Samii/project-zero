@@ -1,0 +1,5 @@
+ capacity | available | calculated_booked | actual_booked 
+----------+-----------+-------------------+---------------
+    20000 |     16620 |              3380 |          3380
+(1 row)
+

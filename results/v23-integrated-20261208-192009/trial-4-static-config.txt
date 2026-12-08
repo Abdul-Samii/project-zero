@@ -1,0 +1,8 @@
+/project-zero-api-1 CPU=800000000 Memory=402653184 RestartCount=0 OOMKilled=false
+/project-zero-db-1 CPU=200000000 Memory=671088640 RestartCount=0 OOMKilled=false
+api-1  | 2026/12/08 18:27:42 Database pool: MaxConns=3 total=4 reserved_snapshot=true
+api-1  | 2026/12/08 18:27:42 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 18:27:42 Ticket snapshot interval: 25ms
+api-1  | 2026/12/08 18:27:42 Read admission limit: 0
+api-1  | 2026/12/08 18:27:42 Booking SQL mode: transaction
+api-1  | 2026/12/08 18:27:42 PROJECT ZERO listening on :8080

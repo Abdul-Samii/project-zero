@@ -1,0 +1,9 @@
+{
+  "key": "same-operation",
+  "status": 200,
+  "body": {
+    "available": 19,
+    "booking_id": 305715
+  },
+  "replayed": "true"
+}

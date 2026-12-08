@@ -1,0 +1,173 @@
+[
+  {
+    "key": "operation-0",
+    "status": 200,
+    "body": {
+      "available": 17,
+      "booking_id": 305717
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-1",
+    "status": 200,
+    "body": {
+      "available": 16,
+      "booking_id": 305718
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-2",
+    "status": 200,
+    "body": {
+      "available": 15,
+      "booking_id": 305719
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-3",
+    "status": 200,
+    "body": {
+      "available": 10,
+      "booking_id": 305724
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-4",
+    "status": 200,
+    "body": {
+      "available": 13,
+      "booking_id": 305721
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-5",
+    "status": 200,
+    "body": {
+      "available": 12,
+      "booking_id": 305722
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-6",
+    "status": 200,
+    "body": {
+      "available": 14,
+      "booking_id": 305720
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-7",
+    "status": 200,
+    "body": {
+      "available": 11,
+      "booking_id": 305723
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-8",
+    "status": 200,
+    "body": {
+      "available": 9,
+      "booking_id": 305725
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-9",
+    "status": 200,
+    "body": {
+      "available": 8,
+      "booking_id": 305726
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-10",
+    "status": 200,
+    "body": {
+      "available": 7,
+      "booking_id": 305727
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-11",
+    "status": 200,
+    "body": {
+      "available": 5,
+      "booking_id": 305729
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-12",
+    "status": 200,
+    "body": {
+      "available": 6,
+      "booking_id": 305728
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-13",
+    "status": 200,
+    "body": {
+      "available": 4,
+      "booking_id": 305730
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-14",
+    "status": 200,
+    "body": {
+      "available": 2,
+      "booking_id": 305732
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-15",
+    "status": 200,
+    "body": {
+      "available": 3,
+      "booking_id": 305731
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-16",
+    "status": 200,
+    "body": {
+      "available": 1,
+      "booking_id": 305733
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "operation-18",
+    "status": 200,
+    "body": {
+      "available": 0,
+      "booking_id": 305734
+    },
+    "replayed": "true"
+  },
+  {
+    "key": "same-operation",
+    "status": 200,
+    "body": {
+      "available": 19,
+      "booking_id": 305715
+    },
+    "replayed": "true"
+  }
+]

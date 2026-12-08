@@ -1,56 +1,113 @@
-
 #!/usr/bin/env bash
-
 set -eu
 
-mkdir -p results/pool
+# This script resets the local PROJECT ZERO experimental inventory per trial.
+DIR="results/v18-pool-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$DIR"
+export DB_MAX_CONNS=4 TICKET_CACHE_TTL=1ms
+K6_IMAGE="grafana/k6:2.4.0"
+PID=""
+cleanup() {
+    if [ -n "$PID" ]; then
+        kill -TERM "$PID" 2>/dev/null || true
+        wait "$PID" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
-for CONNS in 10 1 2 4 8 16; do
+docker run --rm "$K6_IMAGE" version > "$DIR/k6-version.txt"
+docker compose build api
 
-    echo "================================"
-    echo "Testing DB_MAX_CONNS=$CONNS"
-    echo "================================"
+inventory() {
+    docker compose exec -T db psql -v ON_ERROR_STOP=1 -U zero -d zero -c '
+        SELECT capacity, available, capacity-available AS calculated_booked,
+            (SELECT COUNT(*) FROM bookings WHERE event_id=1) AS actual_booked
+        FROM events WHERE id=1;'
+}
 
-    DB_MAX_CONNS=$CONNS docker compose up \
-        -d --no-deps --force-recreate api
-
+TRIAL=0
+for RESERVED in 0 1 1 0; do
+    INTERVAL=25ms
+    TRIAL=$((TRIAL+1))
+    MODE=static
+    POLICY=legacy
+    API=60
+    export API_CPU=0.60 DB_CPU=0.40 READ_MAX_INFLIGHT=0 TICKET_SNAPSHOT_INTERVAL="$INTERVAL"
+    export SNAPSHOT_RESERVED_CONN="$RESERVED"
+    PREFIX="$DIR/trial-$TRIAL-reserved-$RESERVED"
+    echo "=== Trial $TRIAL: reserved_snapshot=$RESERVED snapshot=$INTERVAL static=60:40 ==="
+    docker compose stop api
+    docker compose up -d --wait --force-recreate db
+    docker compose exec -T db psql -v ON_ERROR_STOP=1 -U zero -d zero <<'SQL'
+BEGIN;
+DELETE FROM bookings WHERE event_id=1;
+UPDATE events SET capacity=20000, available=20000 WHERE id=1;
+COMMIT;
+SQL
+    docker compose up -d --no-deps --force-recreate api
+    curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://localhost:8080/health
+    NETWORK=$(docker inspect "$(docker compose ps -q api)" \
+        --format '{{range $name, $network := .NetworkSettings.Networks}}{{println $name}}{{end}}' | head -n 1)
+    for svc in api db; do
+        docker inspect "$(docker compose ps -q "$svc")" \
+            --format '{{.Name}} CPU={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}}'
+    done > "$PREFIX-config.txt"
+    docker compose logs api --tail=10 >> "$PREFIX-config.txt"
+    grep -F "Ticket snapshot interval: $INTERVAL" "$PREFIX-config.txt" >/dev/null
+    grep -F "Read admission limit: 0" "$PREFIX-config.txt" >/dev/null
+    if [ "$RESERVED" = 1 ]; then
+        grep -F 'Database pool: MaxConns=3 total=4 reserved_snapshot=true' "$PREFIX-config.txt" >/dev/null
+    else
+        grep -F 'Database pool: MaxConns=4 total=4 reserved_snapshot=false' "$PREFIX-config.txt" >/dev/null
+    fi
+    inventory > "$PREFIX-inventory-before.txt"
+    docker run --rm -i --network "$NETWORK" "$K6_IMAGE" run \
+        -e BASE_URL=http://api:8080 -e RATE=100 -e DURATION=30s \
+        - < load-tests/baseline.js > "$PREFIX-warmup.log" 2>&1
+    python3 scripts/priority-controller.py --mode "$MODE" --policy "$POLICY" --initial-api "$API" \
+        --ready "$PREFIX-ready" > "$PREFIX-controller.jsonl" 2>&1 &
+    PID=$!
     for attempt in $(seq 1 30); do
-        if curl -fsS http://localhost:8080/health >/dev/null; then
-            break
-        fi
+        if [ -f "$PREFIX-ready" ]; then break; fi
+        if ! kill -0 "$PID" 2>/dev/null; then break; fi
         sleep 1
     done
-
-    curl -fsS http://localhost:8080/health >/dev/null
-
-    echo "Warming up..."
-
-    k6 run -e RATE=100 load-tests/baseline.js \
-        > "results/pool/warmup-$CONNS.log" 2>&1
-
+    if [ ! -f "$PREFIX-ready" ]; then
+        cat "$PREFIX-controller.jsonl"
+        echo 'Controller initialization failed; stopping experiment.' >&2
+        exit 1
+    fi
+    python3 -c 'import time; print(time.time())' > "$PREFIX-test-launch-epoch.txt"
+    STATUS=0
+    EXPECT=0
+    if [ "$INTERVAL" != 0s ]; then EXPECT=1; fi
+    docker run --rm -i --network "$NETWORK" "$K6_IMAGE" run \
+        -e BASE_URL=http://api:8080 -e EXPECT_SNAPSHOT="$EXPECT" - < load-tests/priority.js \
+        > "$PREFIX-k6.log" 2>&1 || STATUS=$?
+    echo "$STATUS" > "$PREFIX-exit-code.txt"
+    kill -TERM "$PID" 2>/dev/null || true
+    CONTROL_STATUS=0
+    wait "$PID" || CONTROL_STATUS=$?
+    PID=""
+    echo "$CONTROL_STATUS" > "$PREFIX-controller-exit-code.txt"
+    inventory > "$PREFIX-inventory-after.txt"
+    docker compose logs --no-color api > "$PREFIX-api-full.log"
+    docker compose logs --tail=100 db > "$PREFIX-db.log"
     for svc in api db; do
-        echo "=== $svc ==="
-        docker compose exec -T "$svc" \
-            cat /sys/fs/cgroup/cpu.stat
-    done > "results/pool/cpu-before-$CONNS.txt"
-
-    echo "Running benchmark..."
-
-    k6 run -e RATE=3000 load-tests/baseline.js \
-        > "results/pool/pool-$CONNS.log" 2>&1 \
-        || echo "Benchmark thresholds crossed"
-
-    for svc in api db; do
-        echo "=== $svc ==="
-        docker compose exec -T "$svc" \
-            cat /sys/fs/cgroup/cpu.stat
-    done > "results/pool/cpu-after-$CONNS.txt"
-
-    echo "Experiment completed: $CONNS connections"
-
+        docker inspect "$(docker compose ps -q "$svc")" \
+            --format '{{.Name}} CPU={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} RestartCount={{.RestartCount}} OOMKilled={{.State.OOMKilled}}'
+    done > "$PREFIX-final-config.txt"
+    cat "$PREFIX-inventory-after.txt"
+    echo "k6 status=$STATUS controller status=$CONTROL_STATUS"
+    if [ "$CONTROL_STATUS" -ne 0 ]; then
+        echo "Controller failure: trial invalid; inspect logs before continuing." >&2
+        break
+    fi
     sleep 15
-
 done
-
-echo "All experiments completed."
-echo "Results available in results/pool/"
+ZIP="$(basename "$DIR").zip"
+zip -r "$ZIP" "$DIR" main.go compose.yaml load-tests/priority.js \
+    load-tests/baseline.js scripts/priority-controller.py scripts/pool-benchmark.sh scripts/test-priority-controller.py
+printf 'Share this file: %s\n' "$ZIP"

@@ -1,0 +1,5 @@
+/project-zero-api-1 CPU=400000000 Memory=402653184
+/project-zero-db-1 CPU=600000000 Memory=671088640
+api-1  | 2026/12/08 15:15:13 Database pool: MaxConns=4
+api-1  | 2026/12/08 15:15:13 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 15:15:13 PROJECT ZERO listening on :8080

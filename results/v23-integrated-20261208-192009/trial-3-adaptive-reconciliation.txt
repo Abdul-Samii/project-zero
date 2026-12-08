@@ -1,0 +1,7 @@
+capacity=20000 available=15215 db_count=4785 distinct_ids=4785 distinct_keys=4785 keyed=4785 new_201=4785
+replay_attempts=479 replay_success=479 replay_mismatch=0 booking_unexpected=0
+before_reads=299196
+spike_reads=294699
+recovery_reads=299556
+dropped_reads=4563 dropped_bookings=10227
+PASS
