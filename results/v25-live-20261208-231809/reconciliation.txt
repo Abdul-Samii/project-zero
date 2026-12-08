@@ -1,0 +1,7 @@
+capacity=20000 available=16377 db_count=3623 distinct_ids=3623 distinct_keys=3623 keyed=3623 new_201=3623
+replay_attempts=363 replay_success=363 replay_mismatch=0 booking_unexpected=0
+before_reads=299997
+spike_reads=284024
+recovery_reads=300008
+dropped_reads=10067 dropped_bookings=11378
+PASS

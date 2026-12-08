@@ -1,0 +1,3 @@
+NAME                 IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+project-zero-api-1   project-zero-api     "/usr/local/bin/zero"    api       23 minutes ago   Up 23 minutes             127.0.0.1:8080->8080/tcp
+project-zero-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        23 minutes ago   Up 23 minutes (healthy)   5432/tcp

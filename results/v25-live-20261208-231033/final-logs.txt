@@ -1,0 +1,16 @@
+api-1  | 2026/12/08 22:10:54 Database pool: MaxConns=3 total=4 reserved_snapshot=true
+api-1  | 2026/12/08 22:10:54 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 22:10:54 Ticket snapshot interval: 25ms
+api-1  | 2026/12/08 22:10:54 Read admission limit: 0
+api-1  | 2026/12/08 22:10:54 Booking SQL mode: transaction
+api-1  | 2026/12/08 22:10:54 PROJECT ZERO listening on :8080
+api-1  | 2026/12/08 22:10:55 snapshot_metrics window_ms=1001 attempts=40 acquired=40 success=40 acquire_fail=0 query_fail=0 encode_fail=0 acquire_total_us=192 acquire_max_us=22 query_total_us=28669 query_max_us=4625 snapshot_age_ms=0 booking_pool_in_use=0 refresh_pool_in_use=0
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+db-1   | 2026-12-08 22:10:50.618 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-08 22:10:50.618 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-08 22:10:50.618 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-08 22:10:50.621 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-08 22:10:50.624 UTC [29] LOG:  database system was shut down at 2026-12-08 22:10:49 UTC
+db-1   | 2026-12-08 22:10:50.628 UTC [1] LOG:  database system is ready to accept connections
