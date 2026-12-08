@@ -25,6 +25,27 @@ func respond(w http.ResponseWriter, status int, value any) {
 	}
 }
 
+// Local demonstration counters. These count handler outcomes, not client acknowledgements.
+type demoResponse struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *demoResponse) WriteHeader(status int) {
+	if w.status != 0 {
+		return
+	}
+	w.status = status
+	w.ResponseWriter.WriteHeader(status)
+}
+func (w *demoResponse) Write(b []byte) (int, error) {
+	if w.status == 0 {
+		w.WriteHeader(http.StatusOK)
+	}
+	return w.ResponseWriter.Write(b)
+}
+func (w *demoResponse) Unwrap() http.ResponseWriter { return w.ResponseWriter }
+
 func main() {
 
 	ctx := context.Background()
@@ -612,9 +633,51 @@ func main() {
 	// HTTP SERVER
 	// ==============================
 
+	var readOK, readShed, bookingCreated, bookingReplay, soldOut, other atomic.Uint64
+	started := time.Now()
+	var handler http.Handler = mux
+	if os.Getenv("LIVE_METRICS") == "1" {
+		mux.HandleFunc("GET /demo/metrics", func(w http.ResponseWriter, r *http.Request) {
+			age := int64(-1)
+			if cur := snapshot.Load(); cur != nil {
+				age = time.Since(cur.observedAt).Milliseconds()
+			}
+			respond(w, 200, map[string]any{
+				"instance": started.UnixNano(), "uptime_s": time.Since(started).Seconds(),
+				"read_ok": readOK.Load(), "read_shed": readShed.Load(),
+				"booking_created": bookingCreated.Load(), "booking_replay": bookingReplay.Load(),
+				"sold_out": soldOut.Load(), "other": other.Load(), "snapshot_age_ms": age,
+			})
+		})
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			read := r.Method == "GET" && r.URL.Path == "/tickets"
+			book := r.Method == "POST" && r.URL.Path == "/bookings"
+			if !read && !book {
+				mux.ServeHTTP(w, r)
+				return
+			}
+			rw := &demoResponse{ResponseWriter: w}
+			mux.ServeHTTP(rw, r)
+			switch {
+			case read && rw.status == 200:
+				readOK.Add(1)
+			case read && rw.status == 503:
+				readShed.Add(1)
+			case book && rw.status == 201:
+				bookingCreated.Add(1)
+			case book && rw.status == 200 && rw.Header().Get("Idempotency-Replayed") == "true":
+				bookingReplay.Add(1)
+			case book && rw.status == 409:
+				soldOut.Add(1)
+			default:
+				other.Add(1)
+			}
+		})
+	}
+
 	server := &http.Server{
 		Addr:              ":8080",
-		Handler:           mux,
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 		IdleTimeout:       30 * time.Second,
 	}

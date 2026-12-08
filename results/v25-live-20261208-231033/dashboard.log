@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/newmoon/Desktop/project-zero/scripts/live-dashboard.py", line 78, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/Users/newmoon/Desktop/project-zero/scripts/live-dashboard.py", line 72, in main
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/socketserver.py", line 456, in __init__
+    self.server_bind()
+  File "/opt/anaconda3/lib/python3.11/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/opt/anaconda3/lib/python3.11/socketserver.py", line 472, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 48] Address already in use
