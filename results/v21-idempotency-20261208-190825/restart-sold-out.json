@@ -1,0 +1,8 @@
+{
+  "key": "new-after-restart",
+  "status": 409,
+  "body": {
+    "error": "sold out"
+  },
+  "replayed": null
+}

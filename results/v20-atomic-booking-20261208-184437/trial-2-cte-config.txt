@@ -1,0 +1,8 @@
+/project-zero-api-1 CPU=800000000 Memory=402653184
+/project-zero-db-1 CPU=200000000 Memory=671088640
+api-1  | 2026/12/08 17:47:12 Database pool: MaxConns=3 total=4 reserved_snapshot=true
+api-1  | 2026/12/08 17:47:12 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 17:47:12 Ticket snapshot interval: 25ms
+api-1  | 2026/12/08 17:47:12 Read admission limit: 0
+api-1  | 2026/12/08 17:47:12 Booking SQL mode: cte
+api-1  | 2026/12/08 17:47:12 PROJECT ZERO listening on :8080

@@ -1,0 +1,262 @@
+[
+  [
+    201,
+    {
+      "available": 14,
+      "booking_id": 276347
+    }
+  ],
+  [
+    201,
+    {
+      "available": 15,
+      "booking_id": 276346
+    }
+  ],
+  [
+    201,
+    {
+      "available": 19,
+      "booking_id": 276342
+    }
+  ],
+  [
+    201,
+    {
+      "available": 6,
+      "booking_id": 276355
+    }
+  ],
+  [
+    201,
+    {
+      "available": 18,
+      "booking_id": 276343
+    }
+  ],
+  [
+    201,
+    {
+      "available": 8,
+      "booking_id": 276353
+    }
+  ],
+  [
+    201,
+    {
+      "available": 13,
+      "booking_id": 276348
+    }
+  ],
+  [
+    201,
+    {
+      "available": 11,
+      "booking_id": 276350
+    }
+  ],
+  [
+    201,
+    {
+      "available": 10,
+      "booking_id": 276351
+    }
+  ],
+  [
+    201,
+    {
+      "available": 4,
+      "booking_id": 276357
+    }
+  ],
+  [
+    201,
+    {
+      "available": 16,
+      "booking_id": 276345
+    }
+  ],
+  [
+    201,
+    {
+      "available": 5,
+      "booking_id": 276356
+    }
+  ],
+  [
+    201,
+    {
+      "available": 9,
+      "booking_id": 276352
+    }
+  ],
+  [
+    201,
+    {
+      "available": 17,
+      "booking_id": 276344
+    }
+  ],
+  [
+    201,
+    {
+      "available": 7,
+      "booking_id": 276354
+    }
+  ],
+  [
+    201,
+    {
+      "available": 12,
+      "booking_id": 276349
+    }
+  ],
+  [
+    201,
+    {
+      "available": 3,
+      "booking_id": 276358
+    }
+  ],
+  [
+    201,
+    {
+      "available": 2,
+      "booking_id": 276359
+    }
+  ],
+  [
+    201,
+    {
+      "available": 0,
+      "booking_id": 276361
+    }
+  ],
+  [
+    201,
+    {
+      "available": 1,
+      "booking_id": 276360
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ],
+  [
+    409,
+    {
+      "error": "sold out"
+    }
+  ]
+]

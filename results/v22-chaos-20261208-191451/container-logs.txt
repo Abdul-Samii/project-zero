@@ -1,0 +1,263 @@
+db-1  | 
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-08 17:52:05.562 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-08 17:52:05.563 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-08 17:52:05.563 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-08 17:52:05.565 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-08 17:52:05.569 UTC [29] LOG:  database system was shut down at 2026-12-08 17:52:04 UTC
+db-1  | 2026-12-08 17:52:05.573 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-08 17:57:05.648 UTC [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-08 17:57:17.392 UTC [27] LOG:  checkpoint complete: wrote 123 buffers (0.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.726 s, sync=0.010 s, total=11.745 s; sync files=14, longest=0.005 s, average=0.001 s; distance=3314 kB, estimate=3314 kB; lsn=0/9E37EB8, redo lsn=0/9E37E80
+db-1  | 2026-12-08 18:10:13.802 UTC [2878] ERROR:  canceling statement due to user request
+db-1  | 2026-12-08 18:10:13.802 UTC [2878] STATEMENT:  
+db-1  | 				SELECT capacity, available,
+db-1  | 				       capacity - available AS booked
+db-1  | 				FROM events WHERE id = 1
+db-1  | 			
+db-1  | 2026-12-08 18:12:05.673 UTC [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-08 18:12:16.915 UTC [27] LOG:  checkpoint complete: wrote 112 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.216 s, sync=0.009 s, total=11.242 s; sync files=30, longest=0.002 s, average=0.001 s; distance=1206 kB, estimate=3103 kB; lsn=0/9F65798, redo lsn=0/9F65760
+db-1  | 2026-12-08 18:15:02.632 UTC [1] LOG:  received fast shutdown request
+db-1  | 2026-12-08 18:15:02.634 UTC [1] LOG:  aborting any active transactions
+db-1  | 2026-12-08 18:15:02.634 UTC [3617] FATAL:  terminating connection due to administrator command
+db-1  | 2026-12-08 18:15:02.634 UTC [3616] FATAL:  terminating connection due to administrator command
+db-1  | 2026-12-08 18:15:02.634 UTC [3614] FATAL:  terminating connection due to administrator command
+db-1  | 2026-12-08 18:15:02.634 UTC [3615] FATAL:  terminating connection due to administrator command
+db-1  | 2026-12-08 18:15:02.674 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+db-1  | 2026-12-08 18:15:02.676 UTC [3618] FATAL:  the database system is shutting down
+db-1  | 2026-12-08 18:15:02.694 UTC [3619] FATAL:  the database system is shutting down
+db-1  | 2026-12-08 18:15:02.720 UTC [3620] FATAL:  the database system is shutting down
+db-1  | 2026-12-08 18:15:02.776 UTC [3621] FATAL:  the database system is shutting down
+db-1   | 2026-12-08 18:15:02.777 UTC [27] LOG:  shutting down
+db-1   | 2026-12-08 18:15:02.778 UTC [3622] FATAL:  the database system is shutting down
+db-1   | 2026-12-08 18:15:02.779 UTC [27] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-08 18:15:02.790 UTC [27] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.003 s, total=0.014 s; sync files=7, longest=0.002 s, average=0.001 s; distance=16 kB, estimate=2795 kB; lsn=0/9F699B8, redo lsn=0/9F699B8
+db-1   | 2026-12-08 18:15:02.876 UTC [3623] FATAL:  the database system is shutting down
+db-1   | 2026-12-08 18:15:02.881 UTC [1] LOG:  database system is shut down
+db-1   | 
+db-1   | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1   | 
+api-1  | 2026/12/08 18:14:55 Database pool: MaxConns=3 total=4 reserved_snapshot=true
+api-1  | 2026/12/08 18:14:55 Ticket cache TTL: 1ms
+api-1  | 2026/12/08 18:14:55 Ticket snapshot interval: 25ms
+api-1  | 2026/12/08 18:14:55 Read admission limit: 0
+api-1  | 2026/12/08 18:14:55 Booking SQL mode: transaction
+api-1  | 2026/12/08 18:14:55 PROJECT ZERO listening on :8080
+api-1  | 2026/12/08 18:14:56 snapshot_metrics window_ms=1002 attempts=40 acquired=40 success=40 acquire_fail=0 query_fail=0 encode_fail=0 acquire_total_us=163 acquire_max_us=23 query_total_us=20857 query_max_us=3026 snapshot_age_ms=0 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:02 Database pool: MaxConns=3 total=4 reserved_snapshot=true
+api-1  | 2026/12/08 18:15:02 Ticket cache TTL: 1ms
+db-1   | 2026-12-08 18:15:08.668 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+api-1  | 2026/12/08 18:15:02 Ticket snapshot interval: 25ms
+api-1  | 2026/12/08 18:15:02 Read admission limit: 0
+api-1  | 2026/12/08 18:15:02 Booking SQL mode: transaction
+api-1  | 2026/12/08 18:15:02 PROJECT ZERO listening on :8080
+api-1  | 2026/12/08 18:15:03 keyed booking: FATAL: terminating connection due to administrator command (SQLSTATE 57P01)
+api-1  | 2026/12/08 18:15:03 keyed booking: FATAL: terminating connection due to administrator command (SQLSTATE 57P01)
+api-1  | 2026/12/08 18:15:03 keyed booking: FATAL: terminating connection due to administrator command (SQLSTATE 57P01)
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+db-1   | 2026-12-08 18:15:08.669 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-08 18:15:08.669 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-08 18:15:08.672 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-08 18:15:08.676 UTC [29] LOG:  database system was shut down at 2026-12-08 18:15:02 UTC
+db-1   | 2026-12-08 18:15:08.753 UTC [1] LOG:  database system is ready to accept connections
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 snapshot_metrics window_ms=1003 attempts=28 acquired=16 success=15 acquire_fail=12 query_fail=1 encode_fail=0 acquire_total_us=444675 acquire_max_us=102156 query_total_us=44839 query_max_us=32845 snapshot_age_ms=628 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:03 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 snapshot_metrics window_ms=1005 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1005053 acquire_max_us=101820 query_total_us=0 query_max_us=0 snapshot_age_ms=1633 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:04 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 snapshot_metrics window_ms=1011 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1011527 acquire_max_us=102117 query_total_us=0 query_max_us=0 snapshot_age_ms=2644 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:05 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 snapshot_metrics window_ms=1006 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1006059 acquire_max_us=101133 query_total_us=0 query_max_us=0 snapshot_age_ms=3651 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:06 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 snapshot_metrics window_ms=1009 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1008874 acquire_max_us=102188 query_total_us=0 query_max_us=0 snapshot_age_ms=4660 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:07 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 keyed booking: failed to connect to `user=zero database=zero`: hostname resolving error: lookup db on 127.0.0.11:53: no such host
+api-1  | 2026/12/08 18:15:08 snapshot_metrics window_ms=1013 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1013540 acquire_max_us=102515 query_total_us=0 query_max_us=0 snapshot_age_ms=5673 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:09 snapshot_metrics window_ms=1008 attempts=10 acquired=0 success=0 acquire_fail=10 query_fail=0 encode_fail=0 acquire_total_us=1008193 acquire_max_us=101949 query_total_us=0 query_max_us=0 snapshot_age_ms=6682 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:10 snapshot_metrics window_ms=1018 attempts=17 acquired=9 success=9 acquire_fail=8 query_fail=0 encode_fail=0 acquire_total_us=839789 acquire_max_us=102095 query_total_us=8258 query_max_us=2418 snapshot_age_ms=0 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:11 snapshot_metrics window_ms=1024 attempts=41 acquired=41 success=41 acquire_fail=0 query_fail=0 encode_fail=0 acquire_total_us=210 acquire_max_us=19 query_total_us=30633 query_max_us=1357 snapshot_age_ms=0 booking_pool_in_use=0 refresh_pool_in_use=0
+api-1  | 2026/12/08 18:15:12 snapshot_metrics window_ms=1025 attempts=41 acquired=41 success=41 acquire_fail=0 query_fail=0 encode_fail=0 acquire_total_us=153 acquire_max_us=8 query_total_us=20382 query_max_us=1343 snapshot_age_ms=0 booking_pool_in_use=0 refresh_pool_in_use=0
