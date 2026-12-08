@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -117,43 +116,41 @@ func main() {
 	// CACHE + REQUEST COALESCING
 	// ==============================
 
-	
-getTickets := func(ctx context.Context) ([]byte, error) {
+	getTickets := func(ctx context.Context) ([]byte, error) {
 
-    if cacheTTL == 0 {
-        data, err := queryTickets(ctx)
-        if err != nil {
-            return nil, err
-        }
+		if cacheTTL == 0 {
+			data, err := queryTickets(ctx)
+			if err != nil {
+				return nil, err
+			}
 
-        return json.Marshal(data)
-    }
+			return json.Marshal(data)
+		}
 
-    cacheMu.Lock()
-    defer cacheMu.Unlock()
+		cacheMu.Lock()
+		defer cacheMu.Unlock()
 
-    now := time.Now()
+		now := time.Now()
 
-    if cachedTickets != nil && now.Before(cacheExpires) {
-        return cachedTickets, nil
-    }
+		if cachedTickets != nil && now.Before(cacheExpires) {
+			return cachedTickets, nil
+		}
 
-    data, err := queryTickets(ctx)
-    if err != nil {
-        return nil, err
-    }
+		data, err := queryTickets(ctx)
+		if err != nil {
+			return nil, err
+		}
 
-    payload, err := json.Marshal(data)
-    if err != nil {
-        return nil, err
-    }
+		payload, err := json.Marshal(data)
+		if err != nil {
+			return nil, err
+		}
 
-    cachedTickets = payload
-    cacheExpires = now.Add(cacheTTL)
+		cachedTickets = payload
+		cacheExpires = now.Add(cacheTTL)
 
-    return cachedTickets, nil
-}
-
+		return cachedTickets, nil
+	}
 
 	// ==============================
 	// CACHE INVALIDATION
@@ -194,29 +191,53 @@ getTickets := func(ctx context.Context) ([]byte, error) {
 		})
 	})
 
+	// Bounded read admission. Zero preserves the original control behavior.
+	var readSlots chan struct{}
+	if value := os.Getenv("READ_MAX_INFLIGHT"); value != "" {
+		n, err := strconv.Atoi(value)
+		if err != nil || n < 0 || n > 10000 {
+			log.Fatal("Invalid READ_MAX_INFLIGHT")
+		}
+		if n > 0 {
+			readSlots = make(chan struct{}, n)
+		}
+	}
+	log.Printf("Read admission limit: %d", cap(readSlots))
+
 	// Get ticket availability.
-	
-mux.HandleFunc("GET /tickets", func(w http.ResponseWriter, r *http.Request) {
 
-    data, err := getTickets(r.Context())
+	mux.HandleFunc("GET /tickets", func(w http.ResponseWriter, r *http.Request) {
+		if readSlots != nil {
+			select {
+			case readSlots <- struct{}{}:
+				defer func() { <-readSlots }()
+			default:
+				w.Header().Set("Retry-After", "1")
+				respond(w, http.StatusServiceUnavailable, map[string]string{
+					"error": "read overload",
+				})
+				return
+			}
+		}
 
-    if err != nil {
-        log.Print(err)
+		data, err := getTickets(r.Context())
 
-        respond(w, 500, map[string]string{
-            "error": "database error",
-        })
-        return
-    }
+		if err != nil {
+			log.Print(err)
 
-    w.Header().Set("Content-Type", "application/json")
-    w.WriteHeader(http.StatusOK)
+			respond(w, 500, map[string]string{
+				"error": "database error",
+			})
+			return
+		}
 
-    if _, err := w.Write(data); err != nil {
-        log.Printf("response: %v", err)
-    }
-})
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
 
+		if _, err := w.Write(data); err != nil {
+			log.Printf("response: %v", err)
+		}
+	})
 
 	// Create booking.
 	mux.HandleFunc("POST /bookings", func(w http.ResponseWriter, r *http.Request) {
